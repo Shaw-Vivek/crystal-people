@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crystal People Lite
 
-## Getting Started
+A small internal tool prototype for monthly employee check-ins. It uses the Next.js App Router, Supabase, and Gemini, with demo role selection instead of real authentication.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local` and fill in the Supabase project URL, Supabase publishable key, and Gemini API key. Keep `.env.local` private; it is ignored by Git.
+3. In the Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). It creates the two tables, demo policies, and the 20 employee records used by the prototype.
+4. Start the app with `npm run dev` and open <http://localhost:3000>.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The employee dropdown and manager sign-in are demos, not authentication. Supabase policies are intentionally permissive so this prototype can write data using the publishable key. Do not use this setup for a real team or production data. Before sharing externally, add real authentication and per-user row-level security, and review the handling of employee feedback.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — choose the manager demo or an employee profile
+- `/manager` — team status, monthly review form, and Gemini review coach
+- `/employee/[id]` — review timeline and Gemini three-month reflection
+- `/api/ai` — server-side Gemini route; the API key is never exposed to browser code
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Gemini can be changed without code edits by setting `GEMINI_MODEL`. The default is `gemini-3.5-flash-lite`.
